@@ -1,0 +1,21 @@
+{
+  "id": "voiden-scheduler",
+  "name": "Scheduler",
+  "description": "Schedule .void requests to run on your computer (macOS, Windows or Linux), and see every run's result in Voiden.",
+  "version": "0.1.0",
+  "voidenVersion": ">=2.5.0",
+  "author": "Harpreet",
+  "type": "community",
+  "priority": 90,
+  "mainProcess": true,
+  "permissions": [],
+  "capabilities": {},
+  "features": [
+    "Schedule one or more .void files: every N minutes or hours, daily, weekly, or custom cron (local time), with an optional end date",
+    "Runs on this computer with Voiden open or closed, using the project's files and active environment",
+    "Uses the system's own scheduler: launchd on macOS, Task Scheduler on Windows, systemd timers on Linux",
+    "Run now, pause, resume, edit and delete schedules",
+    "Run history updates live, with pass/fail, assertions, request payloads and responses"
+  ],
+  "readme": "# Scheduler\n\nRun `.void` files on a timer on this computer — every few minutes, hourly, daily or weekly — and see every run's result in Voiden. Runs happen with Voiden open or closed, as long as you're logged in. A run missed while the computer was asleep happens once when it wakes.\n\nNeeds Node.js 20 or later. Works on macOS (launchd), Windows (Task Scheduler) and Linux (systemd user timers; not the Snap version of Voiden).\n\n## Before you uninstall\n\nYour schedules are registered with your system's scheduler, so **delete them in the Scheduler tab first** (or pause them).\n\nIf you uninstall this plugin or delete Voiden without doing that, nothing harmful keeps running: each schedule notices at its next due time, removes itself and stops. Until then you can see it in:\n\n- **macOS:** System Settings → General → Login Items → *Allow in the Background*\n- **Windows:** Task Scheduler → *Voiden Scheduler* folder\n- **Linux:** `systemctl --user list-timers 'app.voiden.scheduler.*'`\n\nSaved run results stay in Voiden's data folder (`voiden-scheduler/`) until you delete it.\n"
+}

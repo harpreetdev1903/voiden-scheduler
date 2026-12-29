@@ -1,0 +1,22 @@
+{
+  "name": "voiden-scheduler",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Schedule .void requests on this Mac (launchd) and see the results in Voiden",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --experimental-strip-types --no-warnings 'test/**/*.test.ts'",
+    "build": "node build.mjs && node build-main.mjs",
+    "zip": "npm run build && cd dist && rm -f ../voiden-scheduler.zip && zip -q ../voiden-scheduler.zip voiden-scheduler.js voiden-scheduler-main.cjs manifest.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^18.3.33",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  }
+}
